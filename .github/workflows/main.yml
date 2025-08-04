@@ -8,11 +8,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout NPS source
-      run: |
-        git clone https://github.com/ehang-io/nps.git
-        cd nps/client
-        mv ../../.github ./ # move the workflow file out of build path
+    - name: Checkout this repo
+      uses: actions/checkout@v4
+
+    - name: Clone NPS source
+      run: git clone https://github.com/ehang-io/nps.git
 
     - name: Setup Go
       uses: actions/setup-go@v4
@@ -30,4 +30,3 @@ jobs:
         name: npc-windows
         path: nps/client/npc.exe
         retention-days: 7
-
